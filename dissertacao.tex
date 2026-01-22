@@ -1,0 +1,141 @@
+\documentclass[tnr]{uerj}
+
+\input{sec/termos}
+
+\titulo{Análise da micro, \macrocirculacao, \vegfc, uso de instrumentos relativos à qualidade de vida e escalas para avaliação do flebolinfedema e da doença venosa crônica em mulheres, grupos CEAP \ceap2 e \ceap3, pré e pós-\elastocompressao}
+\autor{Larissa Silvera Porto}
+\orientador{Prof.~Dr.~Daniel Alexandre Bottino}
+\coorientador{Prof.~Dr.~Bernardo Cunha Senra Barros}
+\local{Rio de Janeiro}
+\data{2023}
+\tipotrabalho{Dissertação (Mestrado em 2023)}
+\instituicao{%
+    \textbf{Universidade do Estado do Rio de Janeiro}
+    \par
+    Centro Biomédico
+    \par
+    Faculdade de Ciências Médicas}
+\programa{Dissertação apresentada, como requisito parcial para obtenção do título de Mestre, ao Programa de Pós-Graduação em Fisiopatologia Clínica e Experimental, da Universidade do Estado do Rio de Janeiro.}
+\preambulo{Dissertação apresentada, como requisito parcial para obtenção do título de Mestre, ao Programa de Pós-Graduação em Fisiopatologia Clínica e Experimental, da Universidade do Estado do Rio de Janeiro.}
+\palavraschave{flebolinfedema}
+              {doença venosa crônica}
+              {microcirculação}
+              {técnica de imagem espectral de iluminação em campo escuro}
+              {\cytocam/\microscan}
+              {eco doppler colorido venoso}
+              {classificação CEAP}
+              {\vegfc}
+\addbibresource{bib/bibliografia.bib}
+\addbibresource{bib/dissertacao.bib}
+
+% Widen Lymph-ICF-LLs symbols
+\renewenvironment{symbols}{\list{}%
+  {\parsep 0em \itemsep 0em
+   \itemindent 0em \leftmargin 9em
+   \labelsep 1em \labelwidth 8em
+   \let\makelabel\symbollabel}}%
+{\endlist}
+
+% Custom units
+\DeclareSIUnit \gforce { \times~\textit{g} }
+
+% Custom multiple-figure reference
+\newcommand{\frefs}[2]{\figurerefname{}s~\ref{#1} e \ref{#2}}
+
+\begin{document}
+
+\setlength{\logo}{2.4cm}
+\setlength{\logoskip}{.2\logo - \baselineskip}
+\imprimircapa
+
+\imprimirfolhaderostouerj
+
+\input{sec/dissertacao/verso}
+
+\input{sec/dissertacao/aprovacao}
+
+\input{sec/dissertacao/dedicatoria}
+
+\input{sec/dissertacao/agradecimentos}
+
+\input{sec/dissertacao/resumo}
+
+\input{sec/dissertacao/abstract}
+
+\microtypesetup{protrusion=false}
+\listoffigures*
+\clearpage
+\microtypesetup{protrusion=true}
+
+%\microtypesetup{protrusion=false}
+%\listofgraficos*
+%\clearpage
+%\microtypesetup{protrusion=true}
+
+\microtypesetup{protrusion=false}
+\listofquadros*
+\clearpage
+\microtypesetup{protrusion=true}
+
+\microtypesetup{protrusion=false}
+\listoftables*
+\clearpage
+\microtypesetup{protrusion=true}
+
+\input{sec/dissertacao/siglas}
+
+\input{sec/dissertacao/simbolos}
+
+\microtypesetup{protrusion=false}
+\tableofcontents*
+\microtypesetup{protrusion=true}
+
+\cleardoublepage
+
+\textual
+
+\input{sec/dissertacao/introducao}
+
+\input{sec/dissertacao/revisao_da_literatura}
+
+\input{sec/dissertacao/hipotese}
+
+\input{sec/dissertacao/objetivos}
+
+\input{sec/dissertacao/materiais_e_metodos}
+
+\input{sec/dissertacao/resultados}
+
+\input{sec/dissertacao/discussao}
+
+\input{sec/dissertacao/conclusao}
+
+\postextual
+
+\UERJimprimirreferencias
+
+\begin{apendicesenv}
+
+% TCLE
+\includepdf[frame=true,noautoscale=true,pages=1,pagecommand={\chapter{Termo de Consentimento Livre e Esclarecido}\label{chap:tcle}\thispagestyle{abntheadings}},scale=0.71]{protocolo/TCLE.pdf}
+\includepdf[frame=true,noautoscale=true,pages=2-,pagecommand={\thispagestyle{abntheadings}},scale=0.71]{protocolo/TCLE.pdf}
+
+% Protocolo
+\includepdf[frame=true,noautoscale=true,pages=1,pagecommand={\chapter{Protocolo}\label{chap:protocolo}\thispagestyle{abntheadings}},scale=0.71]{protocolo/protocolo.pdf}
+\includepdf[frame=true,noautoscale=true,pages=2-,pagecommand={\thispagestyle{abntheadings}},scale=0.71]{protocolo/protocolo.pdf}
+
+% Lymph-ICF-LL
+\includepdf[frame=true,noautoscale=true,pages=1,pagecommand={\chapter{Lymph-ICF-LL}\label{chap:lymphicfll}\thispagestyle{abntheadings}},scale=0.71]{protocolo/Lymph-ICF-LL.pdf}
+\includepdf[frame=true,noautoscale=true,pages=2-,pagecommand={\thispagestyle{abntheadings}},scale=0.71]{protocolo/Lymph-ICF-LL.pdf}
+
+\end{apendicesenv}
+
+\begin{anexosenv}
+
+% Parecer Consubstanciado do CEP
+\includepdf[frame=true,noautoscale=true,pages=1,pagecommand={\chapter{Parecer Consubstanciado do CEP}\label{chap:parecer}\thispagestyle{abntheadings}},scale=0.71]{protocolo/parecer.pdf}
+\includepdf[frame=true,noautoscale=true,pages=2-,pagecommand={\thispagestyle{abntheadings}},scale=0.71]{protocolo/parecer.pdf}
+
+\end{anexosenv}
+
+\end{document}

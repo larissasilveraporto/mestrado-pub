@@ -1,0 +1,64 @@
+% XXX Add to imprimirpreambulo
+%\hyphenpenalty=10000
+
+% Isto é um exemplo de Folha de aprovação, elemento obrigatório da NBR
+% 14724/2011 (seção 4.2.1.3). Você pode utilizar este modelo até a aprovação
+% do trabalho. Após isso, substitua todo o conteúdo deste arquivo por uma
+% imagem da página assinada pela banca com o comando abaixo:
+%
+%\begin{folhadeaprovacao}
+%\includepdf{folhadeaprovacao_final.pdf}
+%\end{folhadeaprovacao}
+%
+\begin{folhadeaprovacao}
+
+    \begin{center}
+    {\ABNTEXchapterfont\imprimirautor}
+
+    \vfill
+
+    {\ABNTEXchapterfont\bfseries\imprimirtitulo}
+
+    \vfill
+
+    \hfill
+    \begin{minipage}{.5\textwidth}
+        \SingleSpacing
+        \imprimirpreambulo
+    \end{minipage}
+    \vfill
+    \end{center}
+
+    \noindent Aprovada em 9 de outubro de 2023.
+
+    \settowidth{\hanglength}{Banca Examinadora: }
+    \noindent Orientador:
+
+    \noindent \phantom{Banca Examinadora:} \parbox[t]{\textwidth-\hanglength}{%
+      \imprimirorientador \\ Instituto de Biologia Roberto Alcântara Gomes -- UERJ
+    }
+
+    \vspace*{\ABNTEXsignskip}
+    \noindent Coorientador:
+
+    \noindent \phantom{Banca Examinadora:} \parbox[t]{\textwidth-\hanglength}{%
+      \imprimircoorientador \\ Departamento de Cirurgia Geral e Vascular -- Universidade Federal do Estado do Rio de Janeiro
+    }
+    \OnehalfSpacing
+
+    \vfill
+
+    \noindent Banca Examinadora: \parbox[t]{\textwidth-\hanglength}{%
+    \assinatura{Prof.\textsuperscript{a} Dra. Eliete Bouskela \\ Instituto de Biologia Roberto Alcântara Gomes -- UERJ}
+    \assinatura{Prof. Dr. Paulo Eduardo Ocke Reis \\ Hospital Universitário Antônio Pedro -- Universidade Federal Fluminense}
+    \assinatura{Prof.\textsuperscript{a} Dra. Raquel Carvalho Castiglione \\ Instituto de Biologia Roberto Alcântara Gomes -- UERJ}
+    }
+
+    \vfill
+
+    % XXX \center is required to push the text towards the bottom margin
+    \center
+    \imprimirlocal
+
+    \imprimirdata
+\end{folhadeaprovacao}

@@ -1,0 +1,92 @@
+name: PDF
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@main
+
+    - name: Install LaTeX
+      run: |
+        mkdir install-tl
+        curl -sL http://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz | tar zxf - -C install-tl --strip-components 1
+        echo "selected_scheme scheme-basic" > install-tl/profile
+        echo "TEXDIR /usr/local/texlive/texdir" >> install-tl/profile
+        sudo ./install-tl/install-tl -profile ./install-tl/profile
+
+    - name: Update TeX Live
+      run: sudo /usr/local/texlive/texdir/bin/x86_64-linux/tlmgr update --self --all --no-auto-install
+
+    - name: Install required packages
+      run: |
+        sudo /usr/local/texlive/texdir/bin/x86_64-linux/tlmgr install \
+        abntex2 \
+        babel-portuges \
+        biber \
+        biblatex \
+        biblatex-abnt \
+        booktabs \
+        caption \
+        collection-fontsrecommended \
+        csquotes \
+        enumitem \
+        eso-pic \
+        etoolbox \
+        everyshi \
+        fontaxes \
+        hyphen-portuguese \
+        kvoptions \
+        latexmk \
+        logreq \
+        memoir \
+        microtype \
+        mweights \
+        newtx \
+        numberpt \
+        ordinalpt \
+        pdflscape \
+        pdfpages \
+        pdfx \
+        pgfgantt \
+        sansmathfonts \
+        sfmath \
+        siunitx \
+        textcase \
+        ulem \
+        xcolor \
+        xkeyval \
+        xmpincl \
+        xpatch \
+        xstring
+
+    - name: Patch pdfx
+      run: |
+        sudo sed -i -e 's/Producer{pdfTeX}/Producer{}/g' \
+          -e 's|/ViewerPreferences|%/ViewerPreferences|g' \
+          /usr/local/texlive/texdir/texmf-dist/tex/latex/pdfx/pdfx.sty
+
+    - name: XXX Patch BSD sed
+      run: sed -i -e "s/-i ''/-i/g" xmpdata.sh
+
+    - name: Generate PDF files
+      run: |
+        export PATH=/usr/local/texlive/texdir/bin/x86_64-linux:$PATH
+        make pdf
+
+    - name: Prepare PDF files
+      run: |
+        mkdir artifacts
+        mv *.pdf artifacts
+
+    - uses: actions/upload-artifact@main
+      with:
+        name: pdfs
+        path: artifacts

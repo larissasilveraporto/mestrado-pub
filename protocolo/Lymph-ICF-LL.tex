@@ -1,0 +1,1724 @@
+%% Adjusted to look like the Brazilian questionnaire.
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage[brazil]{babel}
+\usepackage[a4paper,top={3cm},left={3cm},right={2cm},bottom={2cm}]{geometry}
+\usepackage{newtxtext}
+\usepackage{tikz}
+\tikzset{>=latex}
+\usepackage{titlesec}
+\usepackage[normalem]{ulem}
+\renewcommand{\ULdepth}{.2\baselineskip}
+\renewcommand{\ULthickness}{1px}
+\setlength\parindent{0pt}
+\setlength\parskip{2ex}
+\titleformat{\section}{\bfseries}{}{0pt}{\uline}
+\usepackage{fancyhdr,lastpage}
+\pagestyle{fancy}
+\fancyhead[L,C,R]{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L,C]{}
+\fancyfoot[R]{\footnotesize\thepage/\pageref{LastPage}}
+
+% \hrulefill with a vertical padding
+\usepackage{xparse}
+\ExplSyntaxOn
+\NewDocumentCommand{\xhrulefill}{O{}}
+ {
+  \group_begin:
+  \severin_xhrulefill:n { #1 }
+  \group_end:
+ }
+
+\keys_define:nn { severin/xhrulefill }
+ {
+  height .dim_set:N    = \l_severin_xhrule_height_dim,
+  thickness .dim_set:N = \l_severin_xhrule_thickness_dim,
+  fill .skip_set:N     = \l_severin_xhrule_fill_skip,
+  height .initial:n    = 0pt,
+  thickness .initial:n = 0.4pt,
+  fill .initial:n      = 0pt plus 1fill,
+ }
+
+\cs_new_protected:Nn \severin_xhrulefill:n
+ {
+  \keys_set:nn { severin/xhrulefill } { #1 }
+  \leavevmode
+  \leaders\hrule
+    height \dim_eval:n { \l_severin_xhrule_thickness_dim + \l_severin_xhrule_height_dim }
+    depth  \dim_eval:n { -\l_severin_xhrule_height_dim }
+  \skip_horizontal:N \l_severin_xhrule_fill_skip
+  \kern 0pt
+}
+\ExplSyntaxOff
+
+\begin{document}
+
+\small
+\textbf{Nome:} \\
+\textbf{Nº:}\hfill\textbf{Data:}\hfill\textbf{Visita:}\hfill\phantom{}
+\normalsize
+
+\begin{center}
+  \textbf{Versão brasileira final do questionário LYMPH-ICF-LL}
+\end{center}
+
+O inchaço da(s) perna(s) e / ou pé(s) podem, além das consequências físicas e
+mentais, implicar em algumas limitações na realização de atividades.
+Isto pode causar problemas na participação de atividades sociais.
+A Lymph-ICF-LL mede essas disfunções.
+
+O \textbf{Lymph-ICF-LL} contém 28 perguntas e foi construído baseado nas
+informações de pessoas com as mesmas condições que as suas.
+Próximo de cada pergunta há uma escala de 1 a 10 pontos.
+Em cada pergunta, você deve circular o número que melhor corresponde à sua
+situação.
+Se você não encontrar nenhum problema relacionado à sua queixa, você deve
+marcar com um círculo ``0''.
+Se você está tendo problemas muito sérios com a queixa descrita, você deve
+marcar com um circulo ``10''.
+Se a atividade não se aplica a você, por favor, marque o círculo ``não se
+aplica''.
+
+\section{Exemplo:}
+
+\begin{minipage}[t]{.45\textwidth}
+  \vspace{-1.7\baselineskip}
+  \begin{enumerate}
+    \item Você tem dor na(s) sua(s) perna(s) \\
+      e/ou pé(s)?
+  \end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+% XXX \scale{Nenhuma}{Muito}
+% XXX \scale{Nenhuma}{Muito}{na}[Não se aplica][8]
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below=3,left=-6] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[<-,thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  \node[circle,draw,minimum size=23,very thick] (c) at (0,.1){}; % answer
+
+  % labels
+  \arrowLabel(0,8,7,\scriptsize\textit{Nenhuma})
+  \arrowLabel(10,8,7,\scriptsize\textit{Muito})
+\end{tikzpicture}
+\end{minipage}
+
+Você deve marcar com um círculo ``0'' se não sente nenhuma dor.
+
+\begin{minipage}[t]{.5\textwidth}
+  \vspace{-3\baselineskip}
+  \begin{enumerate}
+    \setcounter{enumi}{1}
+    \item Devido ao seu linfedema, você tem dificul\-dades de concluir as atividades domésticas?
+  \end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[<-,thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below=3,left=-6] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[<-,thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  \node[circle,draw] (c) at (11,0){}; % n/a
+  \node[circle,draw,minimum size=23,very thick] (c) at (8,.1){}; % answer
+
+  % labels
+  \arrowLabel(0,8,7,\phantom{\scriptsize\textit{Nenhuma}})
+  \arrowLabel(10,8,7,\phantom{\scriptsize\textit{Muito}})
+  \arrowLabel(11,-4,7,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+Marque um número mais à direita, se você praticamente não puder mais cumprir as
+suas atividades domésticas por causa do inchaço nas pernas.
+
+Se você nunca tem que realizar as atividades domésticas por completo, porque
+outra pessoa faz no seu lugar, você deve marcar ``não aplicável''.
+
+Assinale a resposta que melhor corresponde à sua situação nas últimas duas
+semanas.
+Tente não pensar muito em cada questão, e tente responder a cada uma.
+
+Este questionário é pessoal e tem que ser preenchido por você.
+Tente não discutir as perguntas com os outros enquanto você preenche o
+questionário.
+
+Tente também não fazer perguntas sobre o conteúdo das questões.
+Se você não tiver certeza, responda à pergunta de acordo com o que você acha
+que significa.
+
+\pagebreak
+
+% begin questionnaire
+% ------------------------------
+
+\section{Função física:}
+
+\begin{minipage}[t]{.45\textwidth}
+  \vspace{-2.4\baselineskip}
+  Você tem na(s) sua(s) perna(s) e/ou pé(s)?
+  \begin{enumerate}
+    \item Dor?
+  \end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below=3,left=-6] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[<-,thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  %\node[circle,draw] (c) at (11,0){}; % n/a
+  %\node[circle,draw,minimum size=23,very thick] (c) at (0,.1){}; % answer
+
+  % labels
+  \arrowLabel(0,8,7,\phantom{\scriptsize\textit{Nem um pouco}})
+  \arrowLabel(0,8,7,\scriptsize\textit{Nenhuma})
+  \arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  %\arrowLabel(11,-4,7,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.45\textwidth}
+  \vspace{-1\baselineskip}
+  \begin{enumerate}
+    \setcounter{enumi}{1}
+    \item A pele esticada?
+  \end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below=3,left=-6] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  %\node[circle,draw] (c) at (11,0){}; % n/a
+  %\node[circle,draw,minimum size=23,very thick] (c) at (0,.1){}; % answer
+
+  % labels
+  \arrowLabel(0,0,0,\phantom{\scriptsize\textit{Nem um pouco}})
+  %\arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  %\arrowLabel(11,-4,7,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.45\textwidth}
+  \vspace{-1\baselineskip}
+  \begin{enumerate}
+    \setcounter{enumi}{2}
+    \item Formigamento?
+  \end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below=3,left=-6] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  %\node[circle,draw] (c) at (11,0){}; % n/a
+  %\node[circle,draw,minimum size=23,very thick] (c) at (0,.1){}; % answer
+
+  % labels
+  \arrowLabel(0,0,0,\phantom{\scriptsize\textit{Nem um pouco}})
+  %\arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  %\arrowLabel(11,-4,7,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.45\textwidth}
+  \vspace{-1\baselineskip}
+  \begin{enumerate}
+    \setcounter{enumi}{3}
+    \item Infecções (neste momento ou \\
+      ocasionalmente)?
+  \end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below=3,left=-6] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  %\node[circle,draw] (c) at (11,0){}; % n/a
+  %\node[circle,draw,minimum size=23,very thick] (c) at (0,.1){}; % answer
+
+  % labels
+  \arrowLabel(0,0,0,\phantom{\scriptsize\textit{Nem um pouco}})
+  %\arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  %\arrowLabel(11,-4,7,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.45\textwidth}
+  \vspace{-2.4\baselineskip}
+  Você sente sua perna(s) e/ou pé(s):
+  \begin{enumerate}
+    \setcounter{enumi}{4}
+    \item Dura (com os movimentos reduzidos)?
+  \end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below=3,left=-6] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[<-,thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  %\node[circle,draw] (c) at (11,0){}; % n/a
+  %\node[circle,draw,minimum size=23,very thick] (c) at (0,.1){}; % answer
+
+  % labels
+  \arrowLabel(0,8,7,\scriptsize\textit{Nem um pouco})
+  \arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  %\arrowLabel(11,-4,7,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.45\textwidth}
+  \vspace{-1\baselineskip}
+  \begin{enumerate}
+    \setcounter{enumi}{5}
+    \item Pesada?
+  \end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below=3,left=-6] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  %\node[circle,draw] (c) at (11,0){}; % n/a
+  %\node[circle,draw,minimum size=23,very thick] (c) at (0,.1){}; % answer
+
+  % labels
+  \arrowLabel(0,0,0,\phantom{\scriptsize\textit{Nem um pouco}})
+  %\arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  %\arrowLabel(11,-4,7,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\section{Função Mental:}
+
+\begin{minipage}[t]{.45\textwidth}
+  \vspace{-2.4\baselineskip}
+  Devido ao seu linfedema, você tem:
+  \begin{enumerate}
+    \setcounter{enumi}{6}
+    \item Falta de segurança?
+  \end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below=3,left=-6] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[<-,thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  %\node[circle,draw] (c) at (11,0){}; % n/a
+  %\node[circle,draw,minimum size=23,very thick] (c) at (0,.1){}; % answer
+
+  % labels
+  \arrowLabel(0,8,7,\scriptsize\textit{Nem um pouco})
+  \arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  %\arrowLabel(11,-4,7,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.45\textwidth}
+  \vspace{-2.4\baselineskip}
+  Devido ao seu linfedema, você se sente:
+  \begin{enumerate}
+    \setcounter{enumi}{7}
+    \item Triste?
+  \end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below=3,left=-6] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[<-,thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  %\node[circle,draw] (c) at (11,0){}; % n/a
+  %\node[circle,draw,minimum size=23,very thick] (c) at (0,.1){}; % answer
+
+  % labels
+  \arrowLabel(0,8,7,\scriptsize\textit{Nem um pouco})
+  \arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  %\arrowLabel(11,-4,7,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.45\textwidth}
+  \vspace{-1\baselineskip}
+  \begin{enumerate}
+    \setcounter{enumi}{8}
+    \item Pouco atraente?
+  \end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below=3,left=-6] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  %\node[circle,draw] (c) at (11,0){}; % n/a
+  %\node[circle,draw,minimum size=23,very thick] (c) at (0,.1){}; % answer
+
+  % labels
+  \arrowLabel(0,0,0,\phantom{\scriptsize\textit{Nem um pouco}})
+  %\arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  %\arrowLabel(11,-4,7,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.45\textwidth}
+  \vspace{-1\baselineskip}
+  \begin{enumerate}
+    \setcounter{enumi}{9}
+    \item Estressado(a) (tenso[a])?
+  \end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below=3,left=-6] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  %\node[circle,draw] (c) at (11,0){}; % n/a
+  %\node[circle,draw,minimum size=23,very thick] (c) at (0,.1){}; % answer
+
+  % labels
+  \arrowLabel(0,0,0,\phantom{\scriptsize\textit{Nem um pouco}})
+  %\arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  %\arrowLabel(11,-4,7,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.45\textwidth}
+  \vspace{-1\baselineskip}
+  \begin{enumerate}
+    \setcounter{enumi}{10}
+    \item Inseguro(a) sobre o futuro \\
+      (ex. Sua situação no trabalho)?
+  \end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below=3,left=-6] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  %\node[circle,draw] (c) at (11,0){}; % n/a
+  %\node[circle,draw,minimum size=23,very thick] (c) at (0,.1){}; % answer
+
+  % labels
+  \arrowLabel(0,0,0,\phantom{\scriptsize\textit{Nem um pouco}})
+  %\arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  %\arrowLabel(11,-4,7,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.45\textwidth}
+  \vspace{-1\baselineskip}
+  \begin{enumerate}
+    \setcounter{enumi}{11}
+    \item Decepcionado(a) com o cuidado médico \\
+      (ex. falta de acesso a informação)?
+  \end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below=3,left=-6] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  %\node[circle,draw] (c) at (11,0){}; % n/a
+  %\node[circle,draw,minimum size=23,very thick] (c) at (0,.1){}; % answer
+
+  % labels
+  \arrowLabel(0,0,0,\phantom{\scriptsize\textit{Nem um pouco}})
+  %\arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  %\arrowLabel(11,-4,7,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\pagebreak
+\small
+\newgeometry{top={2cm},bottom={2cm}}
+
+\section{Atividades gerais/ domiciliares:}
+\vspace*{-1.5\baselineskip}
+
+\begin{minipage}[t]{.45\textwidth}
+  \vspace{-2.4\baselineskip}
+  Devido ao seu linfedema, você:
+  \begin{enumerate}
+    \setcounter{enumi}{12}
+    \item Se tornou mais dependente dos outros?
+  \end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[<-,thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  %\node[circle,draw] (c) at (11,0){}; % n/a
+
+  % labels
+  \arrowLabel(0,8,7,\scriptsize\textit{Nem um pouco})
+  \arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  %\arrowLabel(11,-1,1,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+Devido ao seu linfedema, você tem mais dificuldades em:
+
+\begin{minipage}[t]{.45\textwidth}
+  \vspace{-1.1\baselineskip}
+  \begin{enumerate}
+    \setcounter{enumi}{13}
+    \item Organizar diferentes assuntos \\
+      (ex. tarefas, compromissos)?
+  \end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  %\node[circle,draw] (c) at (11,0){}; % n/a
+
+  % labels
+  \arrowLabel(0,0,0,\phantom{\scriptsize\textit{Nem um pouco}})
+  %\arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  %\arrowLabel(11,-1,1,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.45\textwidth}
+  \vspace{-3.3\baselineskip}
+  \begin{enumerate}
+    \setcounter{enumi}{14}
+    \item Completar as tarefas domésticas?
+  \end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[<-,thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below=3,left=-6] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  \node[circle,draw] (c) at (11,0){}; % n/a
+
+  % labels
+  \arrowLabel(0,0,0,\phantom{\scriptsize\textit{Nem um pouco}})
+  %\arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  \arrowLabel(11,-4,7,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\vspace*{-3\baselineskip}
+\section{Mobilidade:}
+\vspace*{-1.5\baselineskip}
+
+\begin{minipage}[t]{.45\textwidth}
+  \vspace{-2.4\baselineskip}
+  Devido ao seu linfedema, você pode:
+  \begin{enumerate}
+    \setcounter{enumi}{15}
+    \item Permanecer sentado (a) \\
+      por período prolongado?
+  \end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[<-,thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  %\node[circle,draw] (c) at (11,0){}; % n/a
+
+  % labels
+  \arrowLabel(0,8,7,\phantom{\scriptsize\textit{Nem um pouco}})
+  \arrowLabel(0,8,7,\scriptsize\textit{Muito bem})
+  \arrowLabel(10,8,7,\scriptsize\textit{Não consigo})
+  %\arrowLabel(11,-1,1,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.45\textwidth}
+  \vspace{-1.1\baselineskip}
+\begin{enumerate}
+\setcounter{enumi}{16}
+\item Permanecer em pé por \\
+  um período prolongado?
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  %\node[circle,draw] (c) at (11,0){}; % n/a
+
+  % labels
+  \arrowLabel(0,0,0,\phantom{\scriptsize\textit{Nem um pouco}})
+  %\arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  %\arrowLabel(11,-1,1,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.45\textwidth}
+  \vspace{-1.1\baselineskip}
+\begin{enumerate}
+\setcounter{enumi}{17}
+\item Ajoelhar-se?
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  %\node[circle,draw] (c) at (11,0){}; % n/a
+
+  % labels
+  \arrowLabel(0,0,0,\phantom{\scriptsize\textit{Nem um pouco}})
+  %\arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  %\arrowLabel(11,-1,1,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.45\textwidth}
+  \vspace{-1.1\baselineskip}
+\begin{enumerate}
+\setcounter{enumi}{18}
+\item Caminhar (2 quilômetros)?
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  %\node[circle,draw] (c) at (11,0){}; % n/a
+
+  % labels
+  \arrowLabel(0,0,0,\phantom{\scriptsize\textit{Nem um pouco}})
+  %\arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  %\arrowLabel(11,-1,1,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.45\textwidth}
+  \vspace{-1.2\baselineskip}
+\begin{enumerate}
+\setcounter{enumi}{19}
+\item Andar de bicicleta?
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[<-,thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below=3,left=-6] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  \node[circle,draw] (c) at (11,0){}; % n/a
+
+  % labels
+  \arrowLabel(0,0,0,\phantom{\scriptsize\textit{Nem um pouco}})
+  %\arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  %\arrowLabel(11,-4,7,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.45\textwidth}
+  \vspace{-1.3\baselineskip}
+\begin{enumerate}
+\setcounter{enumi}{20}
+\item Dirigir um carro?
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[<-,thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below=3,left=-6] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  \node[circle,draw] (c) at (11,0){}; % n/a
+
+  % labels
+  \arrowLabel(0,0,0,\phantom{\scriptsize\textit{Nem um pouco}})
+  %\arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  %\arrowLabel(11,-4,7,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.45\textwidth}
+  \vspace{-3.3\baselineskip}
+\begin{enumerate}
+\setcounter{enumi}{21}
+\item Subir escadas (ou subir e descer \\
+  do ônibus)?
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[<-,thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below=3,left=-6] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  \node[circle,draw] (c) at (11,0){}; % n/a
+
+  % labels
+  \arrowLabel(0,0,0,\phantom{\scriptsize\textit{Nem um pouco}})
+  %\arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  \arrowLabel(11,-4,7,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\vspace*{-3\baselineskip}
+\section{Domínios da vida / vida social:}
+\vspace*{-1.5\baselineskip}
+
+\begin{minipage}[t]{.5\textwidth}
+  \vspace{-2.6\baselineskip}
+  Devido ao seu linfedema, você pode:
+\begin{enumerate}
+\setcounter{enumi}{22}
+\item {\small Completar seu trabalho (trabalho remunerado)? } \\
+  Meu trabalho:\xhrulefill[height=-3pt]
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[<-,thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  \node[circle,draw] (c) at (11,0){}; % n/a
+
+  % labels
+  \arrowLabel(0,8,7,\phantom{\scriptsize\textit{Nem um pouco}})
+  \arrowLabel(0,8,7,\scriptsize\textit{Muito bem})
+  \arrowLabel(10,8,7,\scriptsize\textit{Nem um pouco})
+  %\arrowLabel(11,-1,1,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.5\textwidth}
+  \vspace{-1.2\baselineskip}
+\begin{enumerate}
+\setcounter{enumi}{23}
+\item Praticar esportes? \\
+  Meu(s) esporte(s)\xhrulefill[height=-3pt]
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[<-,thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below=3,left=-6] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  \node[circle,draw] (c) at (11,0){}; % n/a
+
+  % labels
+  \arrowLabel(0,0,0,\phantom{\scriptsize\textit{Nem um pouco}})
+  %\arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  %\arrowLabel(11,-4,7,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.5\textwidth}
+  \vspace{-1.3\baselineskip}
+\begin{enumerate}
+\setcounter{enumi}{24}
+\item Realizar atividades de lazer? \\
+  Minhas atividades de lazer\xhrulefill[height=-3pt]
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[<-,thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below=3,left=-6] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  \node[circle,draw] (c) at (11,0){}; % n/a
+
+  % labels
+  \arrowLabel(0,0,0,\phantom{\scriptsize\textit{Nem um pouco}})
+  %\arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  %\arrowLabel(11,-4,7,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.5\textwidth}
+  \vspace{-1.3\baselineskip}
+\begin{enumerate}
+\setcounter{enumi}{25}
+\item Participar de atividades sociais com amigos \\
+  (ex. ir a uma festa, sair para jantar)? \\
+  Minhas atividades sociais:\xhrulefill[height=-3pt]
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[<-,thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below=3,left=-6] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  \node[circle,draw] (c) at (11,0){}; % n/a
+
+  % labels
+  \arrowLabel(0,0,0,\phantom{\scriptsize\textit{Nem um pouco}})
+  %\arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  %\arrowLabel(11,-4,7,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.5\textwidth}
+  \vspace{-1.4\baselineskip}
+\begin{enumerate}
+\setcounter{enumi}{26}
+\item Usar roupas e/ou sapatos que você gosta \\
+  de usar?
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[<-,thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below=3,left=-6] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  \node[circle,draw] (c) at (11,0){}; % n/a
+
+  % labels
+  \arrowLabel(0,0,0,\phantom{\scriptsize\textit{Nem um pouco}})
+  %\arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  %\arrowLabel(11,-4,7,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.5\textwidth}
+  \vspace{-3.3\baselineskip}
+\begin{enumerate}
+\setcounter{enumi}{27}
+\item Passear nos feriados?
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.5\textwidth}
+\begin{tikzpicture}[scale=0.6]
+  % limits
+  \def\la{1.00}   % arrow length
+  \def\lt{0.10}   % tick length
+  \def\ls{0.15}   % tick length (skipped)
+
+  % helper functions
+  \def\myx(#1){{(#1)}}
+  \def\arrowLabel(#1,#2,#3,#4){
+    \def\xy{(#1)}; \pgfmathparse{int(#2*100)};
+    \ifnum \pgfmathresult<0
+      \def\yyp{{(\lt*(-0.10+#2))}}; \def\yyw{{(\yyp-\la*\lt*#3)}}
+      \draw[<-,thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[below=3,left=-6] {#4}; %,fill=white
+    \else
+      \def\yyp{{(\lt*(0.10+#2)}}; \def\yyw{{(\yyp+\la*\lt*#3)}}
+      \draw[thick,align=center]
+        (\myx(#1),\yyp) -- (\myx(#1),\yyw)
+        node[above] {#4};
+    \fi}
+
+  % axis
+  \draw[thick] (0,0) -- (10,0);
+
+  % ticks
+  \foreach \tick in {0,1,...,10}{
+    \def\x{{\tick}}
+    \def\dec{\the\numexpr \tick \relax}
+      \draw[thick] (\x,\ls) -- (\x,-\ls)
+        node[above=\la*3] {\scriptsize{\dec}}; % label
+  }
+
+  % circles
+  \node[circle,draw] (c) at (11,0){}; % n/a
+
+  % labels
+  \arrowLabel(0,0,0,\phantom{\scriptsize\textit{Nem um pouco}})
+  %\arrowLabel(10,8,7,\scriptsize\textit{Muito})
+  \arrowLabel(11,-4,7,\scriptsize\textit{Não se aplica})
+\end{tikzpicture}
+\end{minipage}
+
+\end{document}

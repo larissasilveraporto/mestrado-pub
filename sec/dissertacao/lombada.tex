@@ -1,0 +1,37 @@
+\documentclass{article}%
+
+\usepackage{xspace}
+
+% Font
+%% TNR
+\usepackage[fleqn]{amsmath}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+
+\usepackage[paper=a4paper,margin=3cm]{geometry}
+\usepackage{graphicx}
+\newcommand{\titulo}[1]{\def\spinetitle{\rotatebox[origin=c]{-90}{\parbox{220mm}{\centering{#1}}}}}
+\newcommand{\data}[1]{\def\spineyear{#1}}
+\newcommand{\makespine}{
+    \newpage\thispagestyle{empty}
+    \linespread{1.0}
+    \centering
+    \Large\spinetitle\vfill
+    UERJ\\
+    \spineyear%
+}
+
+\newcommand{\ceap}[1]{C\textsubscript{#1}\xspace}
+\newcommand{\elastocompressao}{elasto\-com\-pres\-s\~ao\xspace}
+\newcommand{\macrocirculacao}{macro\-cir\-cu\-la\c{c}\~ao\xspace}
+\newcommand{\vegfc}{VEGF-C\xspace}
+
+\setlength{\parskip}{0pt}
+
+\begin{document}
+
+\titulo{Análise da micro, \macrocirculacao, \vegfc, uso de instrumentos relativos à qualidade de vida e escalas para avaliação do flebolinfedema e da doença venosa crônica em mulheres, grupos CEAP \ceap2 e \ceap3, pré e pós-\elastocompressao}
+\data{2023}
+\makespine%
+
+\end{document}

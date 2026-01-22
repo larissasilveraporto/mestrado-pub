@@ -1,0 +1,37 @@
+\documentclass{article}%
+
+% Font
+%% TNR
+    %\usepackage[fleqn]{amsmath}
+    %\usepackage{newtxtext}
+    %\usepackage{newtxmath}
+%% Helvet
+    \usepackage[T1]{fontenc}
+    \usepackage{textcomp}
+    \usepackage[fleqn]{amsmath}
+    \usepackage{sansmathfonts}
+    \usepackage{helvet}
+    \renewcommand{\familydefault}{\sfdefault}
+    \usepackage{sfmath}
+
+\usepackage[paper=a4paper,margin=3cm]{geometry}
+\usepackage{graphicx}
+\newcommand{\titulo}[1]{\def\spinetitle{\rotatebox[origin=c]{-90}{\parbox{220mm}{\centering{#1}}}}}
+\newcommand{\data}[1]{\def\spineyear{#1}}
+\newcommand{\makespine}{
+    \newpage\thispagestyle{empty}
+    \linespread{1.0}
+    \centering
+    \huge\spinetitle\vfill
+    UERJ\\
+    \spineyear%
+}
+\setlength{\parskip}{0pt}
+
+\begin{document}
+
+\titulo{O Projeto Favela-Bairro e o acesso à moradia: \\ o usucapião e a concessão do direito real de uso \\ como instrumentos de regularização fundiária}
+\data{2001}
+\makespine%
+
+\end{document}

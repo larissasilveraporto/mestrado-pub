@@ -1,0 +1,36 @@
+name: Word
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@main
+
+    - name: Install Pandoc
+      run: |
+        curl -LO https://github.com/jgm/pandoc/releases/download/2.19.2/pandoc-2.19.2-1-amd64.deb
+        sudo dpkg -i pandoc-2.19.2-1-amd64.deb
+
+    - name: XXX Patch BSD sed
+      run: sed -i -e "s/-i ''/-i/g" pandoc/patches/*.sh
+
+    - name: Generate Word files
+      run: make docx
+
+    - name: Prepare Word documents
+      run: |
+        mkdir artifacts
+        mv *.docx artifacts
+
+    - uses: actions/upload-artifact@main
+      with:
+        name: docx
+        path: artifacts
